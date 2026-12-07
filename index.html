@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f3eb" />
+    <meta
+      name="description"
+      content="A small letter, written by Ananya Mishra and meant for you."
+    />
+    <title>A little letter — Ananya Mishra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Caveat:wght@500;600&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="wordmark" href="#" aria-label="A little letter, home">
+          <span class="wordmark-flower" aria-hidden="true">✳</span>
+          <span>A LITTLE LETTER</span>
+        </a>
+        <div class="topbar-note">written slowly, sent with love</div>
+        <div class="topbar-author">ANANYA MISHRA <span>✿</span></div>
+      </header>
+
+      <section class="view welcome-view is-active" id="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A NOTE FROM ANANYA</div>
+          <h1 id="welcome-title">Some words<br />find <em>their way</em><br />to you.</h1>
+          <p class="welcome-intro">
+            A little pause in your day. A few words, written just for the joy of
+            sending them.
+          </p>
+          <div class="name-field-wrap">
+            <label for="visitor-name">First, what should I call you?</label>
+            <div class="name-field">
+              <input
+                id="visitor-name"
+                name="name"
+                type="text"
+                maxlength="32"
+                autocomplete="given-name"
+                placeholder="Your lovely name"
+                aria-describedby="name-error"
+              />
+              <span class="name-sparkle" aria-hidden="true">✳</span>
+            </div>
+            <p class="field-error" id="name-error" aria-live="polite"></p>
+          </div>
+          <button class="button button-primary" id="receive-button" type="button">
+            <span>Find your letter</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="privacy-note"><span aria-hidden="true">♡</span> Just between you and this little letter.</p>
+        </div>
+
+        <div class="welcome-art" aria-label="A hand-sealed letter waiting to be opened">
+          <div class="art-caption caption-top"><span>NO. 01</span><span>THE POST</span></div>
+          <div class="postmark postmark-welcome" aria-hidden="true">
+            <span>FROM THE</span>
+            <strong>heart</strong>
+            <span>WITH LOVE · 2026</span>
+          </div>
+          <div class="envelope envelope-welcome" aria-hidden="true">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-peek">
+              <span>dear you,</span>
+              <i>✳</i>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-front-note">TELL ME YOUR NAME</div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">a</div>
+          </div>
+          <div class="art-sprig sprig-one" aria-hidden="true">✳</div>
+          <div class="art-sprig sprig-two" aria-hidden="true">✿</div>
+          <div class="art-caption caption-bottom">
+            <span>ONE LETTER,</span><span>ONE MOMENT.</span>
+          </div>
+        </div>
+
+        <span class="page-number" aria-hidden="true">01 <i>—</i> 03</span>
+      </section>
+
+      <section class="view received-view" id="received" aria-labelledby="received-title" hidden>
+        <div class="received-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE POST HAS ARRIVED</div>
+          <h1 id="received-title">A little something<br /><em>for you,</em> <span id="recipient-name"></span>.</h1>
+          <p class="welcome-intro">No rush. This one was meant to find you.</p>
+          <div class="received-details">
+            <span class="detail-heart" aria-hidden="true">♡</span>
+            <div>
+              <span class="detail-label">A LETTER FROM</span>
+              <strong>Ananya Mishra</strong>
+            </div>
+            <span class="detail-divider"></span>
+            <div>
+              <span class="detail-label">SEALED WITH</span>
+              <strong>A little love</strong>
+            </div>
+          </div>
+          <button class="button button-primary" id="open-button" type="button">
+            <span>Open your letter</span>
+            <span class="button-arrow" aria-hidden="true">↗</span>
+          </button>
+          <div class="shake-note">
+            <span class="shake-icon" aria-hidden="true">⌁</span>
+            <span class="shake-status" id="shake-status" role="status" aria-live="polite">On a phone? Enable shake, then give it a gentle shake.</span>
+            <button class="shake-enable" id="enable-shake" type="button">Enable shake</button>
+          </div>
+        </div>
+        <div class="received-art">
+          <div class="received-sun" aria-hidden="true"></div>
+          <div class="postmark received-postmark" aria-hidden="true">
+            <span>PERSONALLY</span>
+            <strong>for you</strong>
+            <span>✿ · WITH CARE · ✿</span>
+          </div>
+          <div class="envelope envelope-received" aria-label="Sealed envelope addressed to recipient">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-insert" aria-hidden="true">
+              <span>For <b id="insert-name"></b></span>
+              <i>a little note, with love</i>
+              <strong>✳</strong>
+            </div>
+            <div class="envelope-address">
+              <span>DELIVERED WITH CARE</span>
+              <strong>To <b id="envelope-name"></b></strong>
+              <i>from Ananya Mishra</i>
+              <span class="address-flower" aria-hidden="true">✳</span>
+            </div>
+            <div class="envelope-front"></div>
+            <div class="envelope-flap"></div>
+            <div class="envelope-seal">a</div>
+          </div>
+          <div class="received-art-note"><span>✳</span> TAKE YOUR TIME</div>
+        </div>
+        <span class="page-number" aria-hidden="true">02 <i>—</i> 03</span>
+      </section>
+
+      <section class="view letter-view" id="letter" aria-labelledby="letter-heading" hidden>
+        <div class="letter-toolbar">
+          <button class="back-link" id="back-to-envelope" type="button">
+            <span aria-hidden="true">←</span> Back to your envelope
+          </button>
+          <span class="toolbar-center"><span aria-hidden="true">✳</span> A LITTLE LETTER</span>
+          <button class="save-button" id="save-button" type="button">
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.75v9.5m0 0 3.5-3.5M10 12.25l-3.5-3.5M4 13.75v2.5h12v-2.5" /></svg>
+            <span>Save letter</span>
+          </button>
+        </div>
+
+        <div class="letter-layout">
+          <aside class="letter-aside">
+            <div class="postmark letter-postmark">
+              <span>SENT WITH</span>
+              <strong>love</strong>
+              <span>✿ · ALWAYS · ✿</span>
+            </div>
+            <div class="aside-note">
+              <span class="aside-note-star" aria-hidden="true">✳</span>
+              <p>A small reminder<br />to keep for a<br /><em>rainy day.</em></p>
+              <span class="aside-note-line"></span>
+              <span class="aside-note-signature">— Ananya</span>
+            </div>
+          </aside>
+
+          <article class="letter-paper" id="letter-paper">
+            <div class="paper-edge"></div>
+            <div class="letter-paper-inner">
+              <div class="letter-meta">
+                <span class="letter-date" id="letter-date">DECEMBER 07, 2026</span>
+                <span class="letter-city">✿ &nbsp; SENT FROM SOMEWHERE QUIET</span>
+              </div>
+              <div class="letter-top-rule"><span>✳</span></div>
+
+              <p class="letter-greeting">Dear <span id="letter-name"></span>,</p>
+              <h1 id="letter-heading">A little note<br /><em>for today.</em></h1>
+
+              <div class="song-card">
+                <button class="song-play" id="song-play" type="button" aria-label="Play song" aria-pressed="false" disabled>
+                  <svg class="play-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 16 10l-9 5.5v-11Z" /></svg>
+                  <svg class="pause-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.5 5v10M13.5 5v10" /></svg>
+                </button>
+                <div class="song-copy">
+                  <span class="song-kicker">YOUR LETTER'S SOUNDTRACK</span>
+                  <strong>A song for this moment</strong>
+                  <span class="song-artist" id="song-status" aria-live="polite">Loading your song</span>
+                </div>
+                <div class="song-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <div class="song-disc" aria-hidden="true"><span></span></div>
+                <div class="song-timeline">
+                  <label class="sr-only" for="song-progress">Song credits : Youtube</label>
+                  <input id="song-progress" type="range" min="0" max="1000" value="0" step="1" disabled />
+                  <span id="song-time">0:00 / 0:00</span>
+                </div>
+              </div>
+              <audio id="audio-player" preload="metadata" hidden></audio>
+              <p class="letter-load-status" id="letter-load-status" role="status" aria-live="polite"></p>
+              <div class="letter-body" id="letter-body"></div>
+
+              <button class="read-all" id="read-all" type="button">
+                Read all at once <span aria-hidden="true">↗</span>
+              </button>
+
+              <p class="letter-ps"><span>P.S.</span> You deserve a little softness today.</p>
+              <div class="letter-signoff">
+                <span>With warmth,</span>
+                <span class="signoff-name">Ananya <i>♡</i></span>
+              </div>
+              <div class="letter-bottom-rule"><span>✿</span></div>
+              <p class="letter-footer">A LETTER FOR YOU &nbsp;·&nbsp; KEEP IT CLOSE</p>
+            </div>
+          </article>
+
+          <aside class="letter-aside right-aside">
+            <div class="margin-message">
+              <span class="margin-doodle" aria-hidden="true">↗</span>
+              <p>psst…<br />remember to<br />be kind to<br /><em>yourself, too.</em></p>
+            </div>
+            <span class="margin-date">MADE WITH CARE · 2026</span>
+            <div class="aside-sparkle" aria-hidden="true">✳</div>
+          </aside>
+        </div>
+        <p class="save-confirmation" id="save-confirmation" aria-live="polite"></p>
+      </section>
+    </main>
+  </body>
+</html>
