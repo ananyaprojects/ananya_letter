@@ -381,6 +381,63 @@ function revealVisibleWords() {
   document.querySelectorAll(".ink-line").forEach((line) => observer.observe(line));
 }
 
+async function saveLetterAsJpg() {
+  const paper = document.querySelector("#letter-paper");
+  const saveButton = document.querySelector("#save-button");
+  saveButton.disabled = true;
+  saveConfirmation.textContent = "";
+
+  let jpgUrl;
+  try {
+    if (document.fonts) await document.fonts.ready;
+    if (typeof window.html2canvas !== "function") {
+      throw new Error("The letter image renderer couldn't be loaded.");
+    }
+
+    const scale = Math.max(2, Math.min(3, 1200 / paper.getBoundingClientRect().width));
+    const canvas = await window.html2canvas(paper, {
+      backgroundColor: "#fcfaf3",
+      logging: false,
+      onclone: (clonedDocument) => {
+        clonedDocument.querySelectorAll(".ink-word").forEach((word) => {
+          word.classList.add("is-visible");
+          word.style.setProperty("opacity", "1", "important");
+          word.style.setProperty("filter", "none", "important");
+          word.style.setProperty("transform", "none", "important");
+          word.style.setProperty("transition", "none", "important");
+        });
+      },
+      scale,
+      useCORS: true,
+    });
+
+    const jpgBlob = await new Promise((resolve) => canvas.toBlob(resolve, "image/jpeg", 0.94));
+    if (!jpgBlob) throw new Error("Your browser couldn't encode the JPG.");
+
+    jpgUrl = URL.createObjectURL(jpgBlob);
+    const recipient = document.querySelector("#letter-name").textContent;
+    const safeName =
+      recipient
+        .normalize("NFKD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-|-$/g, "") || "you";
+    const downloadLink = document.createElement("a");
+    downloadLink.href = jpgUrl;
+    downloadLink.download = `letter-for-${safeName}.jpg`;
+    downloadLink.click();
+    saveConfirmation.textContent = "Your letter JPG has been downloaded.";
+    window.setTimeout(() => URL.revokeObjectURL(jpgUrl), 1000);
+  } catch (error) {
+    const message = error instanceof Error ? error.message : String(error);
+    saveConfirmation.textContent = `Couldn't save the letter as a JPG: ${message}`;
+    console.error("Letter JPG export failed.", error);
+  } finally {
+    saveButton.disabled = false;
+  }
+}
+
 document.querySelector("#receive-button").addEventListener("click", enterName);
 nameInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") enterName();
@@ -437,10 +494,7 @@ songProgress.addEventListener("input", () => {
   }
 });
 
-document.querySelector("#save-button").addEventListener("click", () => {
-  saveConfirmation.textContent =
-    "The letter design is ready to save. JPG download will be connected in development.";
-});
+document.querySelector("#save-button").addEventListener("click", saveLetterAsJpg);
 
 document.querySelector(".wordmark").addEventListener("click", (event) => {
   event.preventDefault();
